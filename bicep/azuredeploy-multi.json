@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "PiPCount": {
+            "type": "int",
+            "defaultValue": 3
+        }
+    },
+    "variables": {
+        "location": "polandcentral",
+        "publicIPAllocationMethod": "Static"
+    },
+    "resources": [
+        {
+            "type": "Microsoft.Network/publicIPAddresses",
+            "apiVersion": "2025-01-01",
+            "name": "[concat('PiP', copyIndex(1))]",
+            "copy": {
+                "name": "publicIPCopy",
+                "count": "[parameters('PiPCount')]"
+            },
+            "location": "[variables('location')]",
+            "sku": {
+                "name": "Standard"
+            },
+            "properties": {
+                "publicIPAddressVersion": "IPv4",
+                "publicIPAllocationMethod": "[variables('publicIPAllocationMethod')]"
+            }
+        }
+    ],
+    "outputs": {}
+}
